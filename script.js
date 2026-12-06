@@ -27,6 +27,15 @@ const experiences = [
 ];
 
 // ==================== 課程資料 ====================
+// 熱門課程
+const hotCourses = [
+  {
+    title: "別再靠師徒制：突破工作指導困局的 AI 系統化實戰",
+    url: "https://cpctpi-my.sharepoint.com/personal/03307_cpc_org_tw/_layouts/15/onedrive.aspx?id=%2Fpersonal%2F03307%5Fcpc%5Forg%5Ftw%2FDocuments%2F00%E8%AC%9B%E5%B8%AB%2F%E5%A4%8F%E8%98%AD%E8%AA%B2%E7%A8%8B%E7%B6%B2%E7%AB%99%2F2026%2D%E8%AC%9B%E5%B8%AB%E5%B0%88%E9%A0%81%E8%A8%AD%E8%A8%88%2F%E4%BC%81%E6%A5%AD%E5%85%A7%E8%A8%93%E6%8E%A8%E8%96%A6%E8%AA%B2%E7%A8%8B%2F%E7%86%B1%E9%96%80%E8%AA%B2%E7%A8%8B%2F%E5%88%A5%E5%86%8D%E9%9D%A0%E5%B8%AB%E5%BE%92%E5%88%B6%EF%BC%9A%E7%AA%81%E7%A0%B4%E5%B7%A5%E4%BD%9C%E6%8C%87%E5%B0%8E%E5%9B%B0%E5%B1%80%E7%9A%84%20AI%20%E7%B3%BB%E7%B5%B1%E5%8C%96%E5%AF%A6%E6%88%B0%2Epdf&parent=%2Fpersonal%2F03307%5Fcpc%5Forg%5Ftw%2FDocuments%2F00%E8%AC%9B%E5%B8%AB%2F%E5%A4%8F%E8%98%AD%E8%AA%B2%E7%A8%8B%E7%B6%B2%E7%AB%99%2F2026%2D%E8%AC%9B%E5%B8%AB%E5%B0%88%E9%A0%81%E8%A8%AD%E8%A8%88%2F%E4%BC%81%E6%A5%AD%E5%85%A7%E8%A8%93%E6%8E%A8%E8%96%A6%E8%AA%B2%E7%A8%8B%2F%E7%86%B1%E9%96%80%E8%AA%B2%E7%A8%8B&ga=1",
+    image: "images/熱門課程/熱門課程.jpg",
+  },
+];
+
 // 領導經營系列課程推薦
 const leadershipCourses = [
   {
@@ -175,16 +184,10 @@ function renderExperiences() {
 }
 
 // ==================== 生成課程卡片 ====================
-function renderCourses() {
-  const coursesGrid = document.getElementById("coursesGrid");
-
-  // 生成領導經營系列課程區塊
-  const leadershipSection = document.createElement("div");
-  leadershipSection.className = "course-section";
-  leadershipSection.innerHTML = `
-    <h3 class="course-category-title">領導經營系列課程推薦</h3>
+function renderCourseList(courses) {
+  return `
     <div class="course-list">
-      ${leadershipCourses
+      ${courses
         .map(
           (course) => `
         <div class="course-item">
@@ -199,6 +202,33 @@ function renderCourses() {
         )
         .join("")}
     </div>
+  `;
+}
+
+function renderCourses() {
+  const coursesGrid = document.getElementById("coursesGrid");
+
+  // 熱門課程與數位系列課程放在同一張卡片,各自保留標題
+  const featuredSection = document.createElement("div");
+  featuredSection.className = "course-section course-section--split";
+  featuredSection.innerHTML = `
+    <div class="course-group">
+      <h3 class="course-category-title">熱門課程</h3>
+      ${renderCourseList(hotCourses)}
+    </div>
+    <div class="course-group">
+      <h3 class="course-category-title">數位系列課程推薦</h3>
+      ${renderCourseList(digitalCourses)}
+    </div>
+  `;
+  coursesGrid.appendChild(featuredSection);
+
+  // 生成領導經營系列課程區塊
+  const leadershipSection = document.createElement("div");
+  leadershipSection.className = "course-section";
+  leadershipSection.innerHTML = `
+    <h3 class="course-category-title">領導經營系列課程推薦</h3>
+    ${renderCourseList(leadershipCourses)}
   `;
   coursesGrid.appendChild(leadershipSection);
 
@@ -207,48 +237,9 @@ function renderCourses() {
   qualitySection.className = "course-section";
   qualitySection.innerHTML = `
     <h3 class="course-category-title">生品管系列課程推薦</h3>
-    <div class="course-list">
-      ${qualityCourses
-        .map(
-          (course) => `
-        <div class="course-item">
-          <a href="${course.url}" target="_blank" class="course-link">
-            <div class="course-image">
-              <img src="${course.image}" alt="${course.title}" />
-            </div>
-            <div class="course-title-text">${course.title}</div>
-          </a>
-        </div>
-      `
-        )
-        .join("")}
-    </div>
+    ${renderCourseList(qualityCourses)}
   `;
   coursesGrid.appendChild(qualitySection);
-
-  // 生成數位系列課程區塊
-  const digitalSection = document.createElement("div");
-  digitalSection.className = "course-section";
-  digitalSection.innerHTML = `
-    <h3 class="course-category-title">數位系列課程推薦</h3>
-    <div class="course-list">
-      ${digitalCourses
-        .map(
-          (course) => `
-        <div class="course-item">
-          <a href="${course.url}" target="_blank" class="course-link">
-            <div class="course-image">
-              <img src="${course.image}" alt="${course.title}" />
-            </div>
-            <div class="course-title-text">${course.title}</div>
-          </a>
-        </div>
-      `
-        )
-        .join("")}
-    </div>
-  `;
-  coursesGrid.appendChild(digitalSection);
 }
 
 // ==================== 平滑滾動效果 ====================

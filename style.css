@@ -359,6 +359,17 @@ body {
     gap: 1.2rem;
 }
 
+/* 同一張卡片內並排多個類別(熱門課程 + 數位系列) */
+.course-section--split {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2.5rem;
+}
+
+.course-group {
+    min-width: 0;
+}
+
 .course-item {
     background-color: var(--white);
     border-radius: var(--radius);
@@ -539,6 +550,14 @@ body {
         grid-template-columns: repeat(2, 1fr);
     }
 
+    .course-section--split {
+        gap: 1.2rem;
+    }
+
+    .course-section--split .course-list {
+        grid-template-columns: 1fr;
+    }
+
     .nav-links {
         gap: 1.4rem;
     }
@@ -614,5 +633,10 @@ body {
 
     .course-list {
         grid-template-columns: 1fr;
+    }
+
+    .course-section--split {
+        grid-template-columns: 1fr;
+        gap: 2rem;
     }
 }
